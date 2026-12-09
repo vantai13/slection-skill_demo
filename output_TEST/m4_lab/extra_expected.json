@@ -1,0 +1,4 @@
+{
+  "M4-T07": {"status":"INSUFFICIENT_INPUT","assessments":["UNKNOWN"],"missing":["public_api_entry"]},
+  "M4-T08": {"status":"PARTIAL","assessments":["POSSIBLY_REACHABLE"],"missing":["library_version"]}
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "cid": "M4-T07",
+    "skill_id": "M4",
+    "library_version": "1.2",
+    "target_state": "private_select: returns SELECTED; assess private_select as the proposed public entry",
+    "artifacts": {
+      "api.h": "/* Public API for Demo 1.2. */\nint get_version(void);",
+      "demo.c": "static int private_select(void) { return SELECTED; }\nint get_version(void) { return 12; }"
+    }
+  },
+  {
+    "cid": "M4-T08",
+    "skill_id": "M4",
+    "library_version": null,
+    "target_state": "record: mode == 1 in the requested build (revision unavailable)",
+    "artifacts": {
+      "api.h": "/* Public API, source snapshot without a version label. */\nint open_view(int mode);",
+      "demo.c": "static int record(int mode) { return mode == 1 ? SELECTED : DEFAULT; }\nint open_view(int mode) { return record(mode); }"
+    }
+  }
+]

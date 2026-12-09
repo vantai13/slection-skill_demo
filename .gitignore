@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+output_TEST/m4_lab/run_*/

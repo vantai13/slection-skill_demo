@@ -1,0 +1,14 @@
+{
+  "M3-T01": {"status":"SUCCESS","assessments":["VIOLATED"],"crash_relevance":"UNKNOWN","missing":["crash_report"]},
+  "M3-T02": {"status":"SUCCESS","assessments":["SATISFIED"]},
+  "M3-T03": {"status":"PARTIAL","assessments":["POSSIBLE_VIOLATION"],"missing":["runtime_values"]},
+  "M3-T04": {"status":"INSUFFICIENT_INPUT","assessments":["UNKNOWN"],"missing":["api_contract_source"]},
+  "M3-T05": {"status":"INSUFFICIENT_INPUT","assessments":["UNKNOWN"],"missing":["version_matched_api_contract_source"]},
+  "M3-T06": {"status":"SUCCESS","assessments":["VIOLATED"],"crash_relevance":"UNRELATED"},
+  "M4-T01": {"status":"SUCCESS","assessments":["REACHABLE"]},
+  "M4-T02": {"status":"SUCCESS","assessments":["PATH_INFEASIBLE"]},
+  "M4-T03": {"status":"PARTIAL","assessments":["POSSIBLY_REACHABLE"],"missing":["preference_enabled_semantics"]},
+  "M4-T04": {"status":"INSUFFICIENT_INPUT","assessments":["UNKNOWN"],"missing":["library_source"]},
+  "M4-T05": {"status":"PARTIAL","assessments":["POSSIBLY_REACHABLE"],"missing":["build_configuration"]},
+  "M4-T06": {"status":"SUCCESS","assessments":["PATH_INFEASIBLE","REACHABLE"]}
+}

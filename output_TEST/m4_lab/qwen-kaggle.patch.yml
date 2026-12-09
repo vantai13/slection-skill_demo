@@ -1,0 +1,18 @@
+- id: credentials
+  disabled: false
+- id: llm-pi-ai
+  config:
+    providers:
+      kaggle-qwen4b:
+        apiKeyEnv: DSH_KAGGLE_QWEN4B_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:11435/v1
+        models:
+          - id: qwen3:4b-instruct-2507-q4_K_M
+            name: Qwen3 4B (Kaggle)
+            contextWindow: 16384
+            maxTokens: 2048
+- id: agent-default-model
+  config:
+    provider: kaggle-qwen4b
+    model: qwen3:4b-instruct-2507-q4_K_M

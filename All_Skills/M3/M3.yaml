@@ -1,0 +1,34 @@
+id: M3
+name: API Contract Verification
+version: '0.1'
+category: static_analysis
+goal:
+  question: Does the relevant harness call satisfy the documented API condition?
+conditions:
+  required_inputs: [harness_source, api_contract_source]
+  contextual_inputs: [library_version, crash_report, stack_trace]
+  optional_inputs: [runtime_values, library_source]
+procedure:
+  - Identify the relevant public API call and its source location.
+  - Verify contract provenance and version, then extract individual clauses.
+  - Compare each clause with the call and controlling conditions.
+  - Assess relevance to the reported incident separately.
+  - Record source references, missing conditions, and limits.
+evidence:
+  types: [api_contract_clause, harness_call_site, contract_assessment, crash_relevance]
+  assessment_values: [SATISFIED, VIOLATED, POSSIBLE_VIOLATION, UNKNOWN]
+  relevance_values: [SUPPORTED, POSSIBLE, UNRELATED, UNKNOWN]
+cost:
+  estimated: null
+  metrics: [input_tokens, output_tokens, execution_seconds, tool_calls]
+relations:
+  complementary:
+    - {skill: M10, condition: Relevant value provenance is unresolved.}
+    - {skill: M14, condition: The relevant location in the report is unclear.}
+    - {skill: M4, condition: A documented public path needs a feasibility review.}
+  conditional_alternatives:
+    - {skill: M9, condition: A relevant static rule can supply separate evidence.}
+limitations:
+  - A verdict applies to the assessed clause and call in the identified version.
+  - Documentation gaps and unknown runtime values limit the verdict.
+  - A contract violation alone leaves root cause unresolved.

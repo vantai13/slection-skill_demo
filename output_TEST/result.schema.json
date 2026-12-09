@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M3 and M4 pilot result, version 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cid", "skill_id", "execution_status", "inputs_used", "evidence", "conclusion", "missing_requirements", "limitations", "suggested_next_skills", "cost"],
+  "properties": {
+    "cid": {"$ref": "#/$defs/text"},
+    "skill_id": {"enum": ["M3", "M4"]},
+    "execution_status": {"enum": ["SUCCESS", "PARTIAL", "INSUFFICIENT_INPUT", "ERROR"]},
+    "inputs_used": {"$ref": "#/$defs/texts"},
+    "target_state": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "source_revision": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "evidence": {"type": "array"},
+    "conclusion": {"$ref": "#/$defs/text"},
+    "missing_requirements": {"$ref": "#/$defs/texts"},
+    "limitations": {"$ref": "#/$defs/texts", "minItems": 1},
+    "suggested_next_skills": {"type": "array", "uniqueItems": true, "items": {"pattern": "^M([1-9]|1[0-4])$", "type": "string"}},
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_tokens", "output_tokens", "execution_seconds", "tool_calls"],
+      "properties": {
+        "input_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "output_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "execution_seconds": {"type": ["number", "null"], "minimum": 0},
+        "tool_calls": {"type": ["integer", "null"], "minimum": 0}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"skill_id": {"const": "M3"}}},
+      "then": {"not": {"anyOf": [{"required": ["target_state"]}, {"required": ["source_revision"]}]}, "properties": {"evidence": {"items": {"$ref": "#/$defs/contract"}}}},
+      "else": {"required": ["target_state"], "properties": {"evidence": {"items": {"$ref": "#/$defs/path"}}}}
+    },
+    {
+      "if": {"properties": {"execution_status": {"enum": ["PARTIAL", "INSUFFICIENT_INPUT"]}}},
+      "then": {"properties": {"missing_requirements": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"execution_status": {"enum": ["SUCCESS", "PARTIAL", "INSUFFICIENT_INPUT"]}}},
+      "then": {"properties": {"evidence": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "locator"],
+      "properties": {"artifact": {"$ref": "#/$defs/text"}, "locator": {"$ref": "#/$defs/text"}}
+    },
+    "sources": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/source"}},
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api", "contract", "observation", "assessment", "crash_relevance", "sources"],
+      "properties": {
+        "api": {"type": ["string", "null"]},
+        "contract": {"type": ["string", "null"]},
+        "observation": {"$ref": "#/$defs/text"},
+        "assessment": {"enum": ["SATISFIED", "VIOLATED", "POSSIBLE_VIOLATION", "UNKNOWN"]},
+        "crash_relevance": {"enum": ["SUPPORTED", "POSSIBLE", "UNRELATED", "UNKNOWN"]},
+        "sources": {"$ref": "#/$defs/sources"}
+      },
+      "if": {"properties": {"assessment": {"enum": ["SATISFIED", "VIOLATED", "POSSIBLE_VIOLATION"]}}},
+      "then": {"properties": {"api": {"$ref": "#/$defs/text"}, "contract": {"$ref": "#/$defs/text"}, "sources": {"minItems": 2}}}
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["public_api", "call_path", "path_conditions", "assessment", "sources"],
+      "properties": {
+        "public_api": {"type": ["string", "null"]},
+        "call_path": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "path_conditions": {"$ref": "#/$defs/texts"},
+        "assessment": {"enum": ["REACHABLE", "POSSIBLY_REACHABLE", "PATH_INFEASIBLE", "UNKNOWN"]},
+        "sources": {"$ref": "#/$defs/sources"}
+      },
+      "if": {"properties": {"assessment": {"enum": ["REACHABLE", "POSSIBLY_REACHABLE", "PATH_INFEASIBLE"]}}},
+      "then": {"properties": {"public_api": {"$ref": "#/$defs/text"}, "call_path": {"minItems": 1}, "path_conditions": {"minItems": 1}, "sources": {"minItems": 2}}}
+    }
+  }
+}
