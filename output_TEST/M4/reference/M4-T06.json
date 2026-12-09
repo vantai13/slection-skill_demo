@@ -1,0 +1,104 @@
+{
+  "cid": "M4-T06",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": "open_default",
+      "call_path": [
+        "open_default -> record @ demo.c:2"
+      ],
+      "path_conditions": [
+        {
+          "condition": "open_default passes the fixed value 0.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "2"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "record selects the target only at 1.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "1"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "no",
+      "contract_sources": [],
+      "assessment": "PATH_INFEASIBLE",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "2"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "1-2"
+        }
+      ]
+    },
+    {
+      "public_api": "open_selected",
+      "call_path": [
+        "open_selected -> record @ demo.c:3"
+      ],
+      "path_conditions": [
+        {
+          "condition": "open_selected passes the fixed value 1.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "3"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "record selects the target at 1.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "1"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "no",
+      "contract_sources": [],
+      "assessment": "REACHABLE",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "3"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "3"
+        }
+      ]
+    }
+  ],
+  "conclusion": "open_default selects the other branch. open_selected selects the requested branch.",
+  "missing_requirements": [],
+  "limitations": [
+    "Assessment is scoped to the supplied synthetic snapshot."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cid": "M5-T05",
+  "skill_id": "M5",
+  "artifacts": [
+    "report.txt",
+    "input.txt"
+  ],
+  "original_report": "report.txt",
+  "crash_input": "input.txt",
+  "consumer_program": null,
+  "consumer_command": null
+}

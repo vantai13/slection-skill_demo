@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M3, M4 and M5 result, version 0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cid",
+    "skill_id",
+    "execution_status",
+    "inputs_used",
+    "evidence",
+    "conclusion",
+    "missing_requirements",
+    "limitations",
+    "suggested_next_skills",
+    "cost"
+  ],
+  "properties": {
+    "cid": {
+      "$ref": "#/$defs/text"
+    },
+    "skill_id": {
+      "enum": [
+        "M3",
+        "M4",
+        "M5"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "SUCCESS",
+        "PARTIAL",
+        "INSUFFICIENT_INPUT",
+        "ERROR"
+      ]
+    },
+    "inputs_used": {
+      "$ref": "#/$defs/texts"
+    },
+    "target_state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "conclusion": {
+      "$ref": "#/$defs/text"
+    },
+    "missing_requirements": {
+      "$ref": "#/$defs/texts"
+    },
+    "limitations": {
+      "$ref": "#/$defs/texts",
+      "minItems": 1
+    },
+    "suggested_next_skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "pattern": "^M([1-9]|1[0-4])$",
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "execution_seconds",
+        "tool_calls"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "execution_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "line_consistency": {
+      "enum": [
+        "LINE_CONSISTENT",
+        "INCONSISTENT",
+        "NOT_CHECKED"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "M3"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "target_state"
+              ]
+            },
+            {
+              "required": [
+                "source_revision"
+              ]
+            },
+            {
+              "required": [
+                "line_consistency"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/contract"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "M4"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_state",
+          "source_revision",
+          "line_consistency"
+        ],
+        "properties": {
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "M5"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "target_state"
+              ]
+            },
+            {
+              "required": [
+                "source_revision"
+              ]
+            },
+            {
+              "required": [
+                "line_consistency"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/consumer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "enum": [
+              "PARTIAL",
+              "INSUFFICIENT_INPUT"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "missing_requirements": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "enum": [
+              "SUCCESS",
+              "PARTIAL",
+              "INSUFFICIENT_INPUT"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "texts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "locator"
+      ],
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/text"
+        },
+        "locator": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api",
+        "contract",
+        "observation",
+        "assessment",
+        "crash_relevance",
+        "sources"
+      ],
+      "properties": {
+        "api": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observation": {
+          "$ref": "#/$defs/text"
+        },
+        "assessment": {
+          "enum": [
+            "SATISFIED",
+            "VIOLATED",
+            "POSSIBLE_VIOLATION",
+            "UNKNOWN"
+          ]
+        },
+        "crash_relevance": {
+          "enum": [
+            "SUPPORTED",
+            "POSSIBLE",
+            "UNRELATED",
+            "UNKNOWN"
+          ]
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        }
+      },
+      "if": {
+        "properties": {
+          "assessment": {
+            "enum": [
+              "SATISFIED",
+              "VIOLATED",
+              "POSSIBLE_VIOLATION"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "api": {
+            "$ref": "#/$defs/text"
+          },
+          "contract": {
+            "$ref": "#/$defs/text"
+          },
+          "sources": {
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_api",
+        "call_path",
+        "path_conditions",
+        "requires_contract_violation",
+        "contract_sources",
+        "assessment",
+        "sources"
+      ],
+      "properties": {
+        "public_api": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "call_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\w+ -> \\w+ @ .+:[1-9][0-9]*$"
+          }
+        },
+        "path_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "requires_contract_violation": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "contract_sources": {
+          "$ref": "#/$defs/sources"
+        },
+        "assessment": {
+          "enum": [
+            "REACHABLE",
+            "POSSIBLY_REACHABLE",
+            "PATH_INFEASIBLE",
+            "UNKNOWN"
+          ]
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        }
+      },
+      "if": {
+        "properties": {
+          "assessment": {
+            "enum": [
+              "REACHABLE",
+              "POSSIBLY_REACHABLE",
+              "PATH_INFEASIBLE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "public_api": {
+            "$ref": "#/$defs/text"
+          },
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition",
+        "source",
+        "status",
+        "controlled_by"
+      ],
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "status": {
+          "enum": [
+            "established",
+            "unresolved"
+          ]
+        },
+        "controlled_by": {
+          "enum": [
+            "caller_argument",
+            "input_data",
+            "library_state",
+            "build_config"
+          ]
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exit_code",
+        "signal",
+        "sanitizer_error",
+        "top_frames"
+      ],
+      "properties": {
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "signal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sanitizer_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "top_frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "consumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumer_program",
+        "command",
+        "input_artifact",
+        "input_adaptation",
+        "library_version_match",
+        "runs",
+        "comparison",
+        "assessment",
+        "sources"
+      ],
+      "properties": {
+        "consumer_program": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_adaptation": {
+          "$ref": "#/$defs/text"
+        },
+        "library_version_match": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "comparison": {
+          "enum": [
+            "SAME",
+            "DIFFERENT_CRASH",
+            "NO_CRASH",
+            "TIMEOUT",
+            "ERROR",
+            "NOT_RUN"
+          ]
+        },
+        "assessment": {
+          "enum": [
+            "OBSERVED_SAME",
+            "OBSERVED_DIFFERENT",
+            "NOT_OBSERVED",
+            "UNKNOWN"
+          ]
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "SAME"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "OBSERVED_SAME"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "DIFFERENT_CRASH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "OBSERVED_DIFFERENT"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "NO_CRASH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "NOT_OBSERVED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "TIMEOUT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "UNKNOWN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "ERROR"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "UNKNOWN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparison": {
+                "const": "NOT_RUN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "UNKNOWN"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

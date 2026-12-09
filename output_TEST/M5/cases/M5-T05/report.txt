@@ -1,0 +1,3 @@
+Synthetic AddressSanitizer report for missing-artifact checks; no process was run.
+ERROR: AddressSanitizer: heap-buffer-overflow
+    #0 0x123 in example_read /demo/library/record.c:12:3

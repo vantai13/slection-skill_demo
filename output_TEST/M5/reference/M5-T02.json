@@ -1,0 +1,89 @@
+{
+  "cid": "M5-T02",
+  "skill_id": "M5",
+  "execution_status": "SUCCESS",
+  "inputs_used": [
+    "original_report.txt",
+    "original_record.json",
+    "input.bin",
+    "harness.c",
+    "toyview",
+    "toyview.c"
+  ],
+  "evidence": [
+    {
+      "consumer_program": "toyview",
+      "command": "./toyview {input}",
+      "input_artifact": "input.bin",
+      "input_adaptation": "none",
+      "library_version_match": "yes",
+      "runs": [
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        },
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        },
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        }
+      ],
+      "comparison": "SAME",
+      "assessment": "OBSERVED_SAME",
+      "sources": [
+        {
+          "artifact": "original_report.txt",
+          "locator": "1-6"
+        },
+        {
+          "artifact": "harness.c",
+          "locator": "1-6"
+        },
+        {
+          "artifact": "toyview.c",
+          "locator": "22-26"
+        }
+      ]
+    }
+  ],
+  "conclusion": "toyview crashed with heap-buffer-overflow in toy_load in 3 of 3 runs, the same sanitizer type and innermost library function as the harness. The phenomenon is not specific to this harness.",
+  "missing_requirements": [],
+  "limitations": [
+    "One consumer program and one input; another program or option set may behave differently.",
+    "Same toy library source and build flags for harness and consumer."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

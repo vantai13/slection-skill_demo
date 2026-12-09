@@ -1,0 +1,27 @@
+{
+  "cid": "M5-T02",
+  "skill_id": "M5",
+  "artifacts": [
+    "original_report.txt",
+    "original_record.json",
+    "input.bin",
+    "harness.c",
+    "toyview",
+    "toyview.c",
+    "toylib.h"
+  ],
+  "original_report": "original_report.txt",
+  "original_record": "original_record.json",
+  "crash_input": "input.bin",
+  "harness_source": "harness.c",
+  "consumer_program": "toyview",
+  "consumer_command": "./toyview {input}",
+  "consumer_source": "toyview.c",
+  "library_version": "toylib fixture 1.0 (harness build)",
+  "consumer_library_version": "toylib fixture 1.0 (same source, same build flags)",
+  "lib_prefixes": [
+    "/src/toy/lib"
+  ],
+  "repeat": 3,
+  "consumer_observation": null
+}

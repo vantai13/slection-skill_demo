@@ -1,0 +1,11 @@
+{
+  "cid": "E2-001-NOINPUT",
+  "skill_id": "M5",
+  "artifacts": [
+    "report.json"
+  ],
+  "original_report": "report.json",
+  "crash_input": null,
+  "consumer_program": null,
+  "consumer_command": null
+}

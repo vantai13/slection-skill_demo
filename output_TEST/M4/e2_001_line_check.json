@@ -1,0 +1,22 @@
+{
+  "cid": "E2-001",
+  "source_revision": "5fc56f3e",
+  "build_revision": null,
+  "line_consistency": "LINE_CONSISTENT",
+  "frames": [
+    {
+      "function": "cmsOpenIOhandlerFromMem",
+      "file": "src/cmsio0.c",
+      "line": 291,
+      "status": "OK"
+    },
+    {
+      "function": "cmsOpenProfileFromMemTHR",
+      "file": "src/cmsio0.c",
+      "line": 1450,
+      "calls_next_inner": "cmsOpenIOhandlerFromMem",
+      "status": "OK"
+    }
+  ],
+  "limitation": "Line consistency supports but does not prove that the snapshot equals the build revision."
+}

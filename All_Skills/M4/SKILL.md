@@ -1,18 +1,68 @@
 ---
 name: m4-public-api-reachability
-description: Review the feasibility of a public API path to a named program state, using source-backed branch, state, and build conditions.
+description: Review a documented public API contract and source-backed call paths. Use for ordinary program states and for triage of an observed library stack.
 ---
 
 # M4 — Public API Reachability Analysis
 
-Use the response fields provided by the runner. For standalone use, consult the [shared result schema](../../output_TEST/result.schema.json). [M4.yaml](M4.yaml) provides metadata for selection. Use local file search and reading to review the supplied artifacts.
+## 1. Context
 
-1. Record the target location and any state predicate that distinguishes reaching the function from reaching the intended state. Verify the library version and the public entry from a manual, public header, or supplied interface definition.
-   Record the supplied version or commit in `source_revision`. If the target refers to a particular build and its revision is unverified, use `null`, list `library_version` as missing, and limit any feasibility claim to the supplied source snapshot. A `static` internal function is not itself a public entry.
-2. For a benign example or ordinary program state, identify a candidate path in the source. For an existing crash or security incident, review only the candidate path and observations already supplied. If a relevant path is missing, record that dependency and stop the path review.
-3. Verify each call edge. Track the same value or object through argument passing and assignments. Record relevant guards, early returns, state requirements, and build-dependent branches. Express each condition with its source reference and note whether it is established or unresolved.
-4. Assess each path. Use `REACHABLE` for a source-backed path whose conditions are established as compatible in scope, `POSSIBLY_REACHABLE` when a concrete path remains plausible with unresolved conditions, `PATH_INFEASIBLE` when verified conditions contradict each other on that path, and `UNKNOWN` when the path or target cannot be assessed. Missing build configuration is an unresolved condition when a conditional branch controls the only supplied path.
-5. Return the common JSON envelope with `target_state` and one `evidence` entry per assessed path. Include `public_api`, `call_path`, `path_conditions`, `assessment`, and `sources`. If the assessment is blocked, `public_api` may be `null` and `call_path` and `path_conditions` may be empty. In `conclusion`, give the scope of the reviewed paths. A rejected path only supports a conclusion about that path. Suggestions in `suggested_next_skills` are advisory.
-   Use `SUCCESS` when assessment is complete for the given scope, `PARTIAL` for a concrete candidate with an unresolved condition, and `INSUFFICIENT_INPUT` when no candidate can be assessed. For synthetic fixtures referring to artifact contents, `sources.locator` is a one-based line number or range inside the named artifact, such as `3` or `2-4`. Preserve the fixture's `cid` and `target_state` verbatim.
+M4 asks whether a caller following the documented API contract can reach the
+state under review. A harness always calls the public API, so the useful
+question is whether the crash state needs a contract violation by the caller.
+If every public path needs one, the evidence leans to a harness-side cause; if
+a contract-respecting path exists, it leans to the library. M4 is a static,
+read-only review of the supplied library source. It needs no crash input.
 
-Keep incident work to defensive review of supplied evidence. Never search for new paths to trigger a crash or vulnerability, synthesize a witness or input for an incident, execute a replay, or run a suggested skill automatically.
+## 2. Inputs
+
+Use the case manifest, library source, public headers or API documentation, and
+the target state or recorded stack. A supplied M3 result may clarify the contract.
+If library source is absent, use INSUFFICIENT_INPUT with `library_source` and
+one UNKNOWN entry. Report the supplied source snapshot ID or null.
+
+## 3. Review and evidence
+
+1. If a recorded stack is available, run `scripts/stack_frames.py` with
+   `--input` and `--lib-prefix`. Use its innermost library frame to locate the
+   recorded event. Preserve the manifest's `target_state` when supplied.
+2. Run `scripts/check_lines.py` with `--src`, `--map` when needed, and
+   `--frames`. Set `line_consistency` from its output, or NOT_CHECKED if no
+   stack can be checked. A line match does not verify the build revision.
+3. Run `scripts/callpaths.py` with `--src`, `--public-header` and `--target`
+   (the target function from step 1), for ordinary states and recorded crashes
+   alike. Review the path seen in the stack first, then up to four other public
+   paths to the same function. The call text shows arguments such as modes;
+   a path whose arguments cannot reach the target branch is PATH_INFEASIBLE.
+4. Verify public membership and the code at each edge. Record the continuing
+   branch after an early return. Attach a citation and mark each condition
+   established or unresolved. Use `caller_argument`, `input_data`,
+   `library_state` or `build_config` for `controlled_by`.
+5. Use version-matched API documentation, header comments or a supplied M3
+   result for caller obligations. Input content and caller obligations such as
+   sizes, pointers and call order are separate. Set
+   `requires_contract_violation` to yes, no or unknown and cite
+   `contract_sources` as available.
+6. Assess each path as REACHABLE for compatible established conditions,
+   POSSIBLY_REACHABLE for a plausible path with unresolved conditions,
+   PATH_INFEASIBLE for contradictory conditions or a required contract
+   violation, or UNKNOWN for insufficient evidence.
+7. Return the JSON envelope with `cid`, `skill_id`, `execution_status`,
+   `inputs_used`, `target_state`, `source_revision`, `line_consistency`,
+   `evidence`, `conclusion`, `missing_requirements`, `limitations`,
+   `suggested_next_skills` and `cost`. Evidence fields are `public_api`,
+   `call_path` (each edge `caller -> callee @ file:line`), `path_conditions`
+   (objects with `condition`, `source`, `status` and `controlled_by`),
+   `requires_contract_violation`, `contract_sources`, `assessment` and
+   `sources`. Cite case-relative artifacts and one-based line ranges.
+   `public_api` is the bare function name, e.g. `cmsOpenProfileFromMem`.
+   Report SUCCESS when every reviewed path has an assessment other than
+   UNKNOWN (an unverified build revision goes into `limitations`), PARTIAL
+   when a reviewed path stays UNKNOWN, INSUFFICIENT_INPUT when no path can be
+   reviewed, ERROR for a tool failure. See the case workspace's `result.v0.2.schema.json`.
+
+## 4. Advisory follow-ups
+
+Suggest M14 for an unclear location or missing source, M3 for an unknown
+contract, M10 for a missing value origin, and M5 for existing observations from
+a separate application.

@@ -1,0 +1,50 @@
+{
+  "sanitizer_error": "heap-buffer-overflow",
+  "access": "READ",
+  "access_size": 1,
+  "frames": [
+    {
+      "function": "toy_checksum",
+      "file": "/src/toy/lib/toylib.c",
+      "line": 34,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "ToyFuzzerTestOneInput",
+      "file": "/src/toy/harness/harness_sum.c",
+      "line": 4,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "main",
+      "file": "/src/toy/harness/driver.c",
+      "line": 24,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "_start (/home/vantai/inseclab/cook-skills-for-research/output_TEST/M5/fixtures/toy/build/harness_sum+0x12a4)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    }
+  ],
+  "source": "harness_sum run on input.bin (gcc ASan, paths mapped to /src/toy)"
+}

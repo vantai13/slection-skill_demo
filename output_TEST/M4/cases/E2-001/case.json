@@ -1,0 +1,26 @@
+{
+  "cid": "E2-001",
+  "skill_id": "M4",
+  "artifacts": [
+    "report.json",
+    "harness.c",
+    "lcms_api_excerpt.txt",
+    "lcms/include",
+    "lcms/src"
+  ],
+  "target_state": "Observed library frame cmsOpenIOhandlerFromMem (src/cmsio0.c:291): heap-buffer-overflow while memmove copies size bytes from Buffer",
+  "source_revision": "5fc56f3e989041e2e6d31cc6110839aa888ada5b",
+  "source_revision_note": "Little CMS snapshot supplied for review; the build revision of the E2 binary is not recorded.",
+  "library_source": "lcms/src",
+  "public_headers": [
+    "lcms/include/lcms2.h"
+  ],
+  "api_documentation": "lcms_api_excerpt.txt",
+  "harness_source": "harness.c",
+  "lib_prefixes": [
+    "/src/lcms"
+  ],
+  "source_map": {
+    "/src/lcms": "lcms"
+  }
+}

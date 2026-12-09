@@ -1,0 +1,41 @@
+{
+  "M5-T01": {
+    "status": "SUCCESS",
+    "assessments": ["NOT_OBSERVED"]
+  },
+  "M5-T02": {
+    "status": "SUCCESS",
+    "assessments": ["OBSERVED_SAME"]
+  },
+  "M5-T03": {
+    "status": "SUCCESS",
+    "assessments": ["OBSERVED_DIFFERENT"]
+  },
+  "M5-T04": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "missing": [
+      "crash_input"
+    ]
+  },
+  "M5-T05": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "missing": [
+      "consumer_program"
+    ]
+  },
+  "E2-001-NOINPUT": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "missing": [
+      "crash_input"
+    ]
+  }
+}

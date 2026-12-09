@@ -1,0 +1,220 @@
+{
+  "cid": "E2-001",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "inputs_used": [
+    "report.json",
+    "harness.c",
+    "lcms_api_excerpt.txt",
+    "lcms/include",
+    "lcms/src"
+  ],
+  "target_state": "Observed library frame cmsOpenIOhandlerFromMem (src/cmsio0.c:291): heap-buffer-overflow while memmove copies size bytes from Buffer",
+  "source_revision": "5fc56f3e989041e2e6d31cc6110839aa888ada5b",
+  "line_consistency": "LINE_CONSISTENT",
+  "evidence": [
+    {
+      "public_api": "cmsOpenProfileFromMem",
+      "call_path": [
+        "cmsOpenProfileFromMem -> cmsOpenProfileFromMemTHR @ lcms/src/cmsio0.c:1464",
+        "cmsOpenProfileFromMemTHR -> cmsOpenIOhandlerFromMem @ lcms/src/cmsio0.c:1450"
+      ],
+      "path_conditions": [
+        {
+          "condition": "cmsOpenProfileFromMemTHR always passes \"r\"",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "1450"
+          },
+          "status": "established",
+          "controlled_by": "library_state"
+        },
+        {
+          "condition": "Buffer is not NULL (otherwise the function returns before memmove)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "276-279"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "size passed down equals the caller's size argument and exceeds the readable bytes at the caller's buffer, so memmove reads past it (crash state)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "291"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "yes",
+      "contract_sources": [
+        {
+          "artifact": "lcms_api_excerpt.txt",
+          "locator": "24-26"
+        },
+        {
+          "artifact": "lcms_api_excerpt.txt",
+          "locator": "30"
+        }
+      ],
+      "assessment": "PATH_INFEASIBLE",
+      "sources": [
+        {
+          "artifact": "lcms/include/lcms2.h",
+          "locator": "1644"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "1462-1464"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "1450"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "291"
+        }
+      ]
+    },
+    {
+      "public_api": "cmsOpenProfileFromMemTHR",
+      "call_path": [
+        "cmsOpenProfileFromMemTHR -> cmsOpenIOhandlerFromMem @ lcms/src/cmsio0.c:1450"
+      ],
+      "path_conditions": [
+        {
+          "condition": "cmsOpenProfileFromMemTHR always passes \"r\"",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "1450"
+          },
+          "status": "established",
+          "controlled_by": "library_state"
+        },
+        {
+          "condition": "Buffer is not NULL (otherwise the function returns before memmove)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "276-279"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "size passed down equals the caller's size argument and exceeds the readable bytes at the caller's buffer, so memmove reads past it (crash state)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "291"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "yes",
+      "contract_sources": [
+        {
+          "artifact": "lcms_api_excerpt.txt",
+          "locator": "40-46"
+        },
+        {
+          "artifact": "lcms_api_excerpt.txt",
+          "locator": "24-26"
+        }
+      ],
+      "assessment": "PATH_INFEASIBLE",
+      "sources": [
+        {
+          "artifact": "lcms/include/lcms2.h",
+          "locator": "1645"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "1438"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "1450"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "291"
+        }
+      ]
+    },
+    {
+      "public_api": "cmsOpenIOhandlerFromMem",
+      "call_path": [],
+      "path_conditions": [
+        {
+          "condition": "AccessMode is \"r\", which selects case 'r'",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "270-272"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "Buffer is not NULL (otherwise the function returns before memmove)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "276-279"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "size passed down equals the caller's size argument and exceeds the readable bytes at the caller's buffer, so memmove reads past it (crash state)",
+          "source": {
+            "artifact": "lcms/src/cmsio0.c",
+            "locator": "291"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "yes",
+      "contract_sources": [
+        {
+          "artifact": "lcms_api_excerpt.txt",
+          "locator": "12-13"
+        }
+      ],
+      "assessment": "PATH_INFEASIBLE",
+      "sources": [
+        {
+          "artifact": "lcms/include/lcms2.h",
+          "locator": "1629"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "270-272"
+        },
+        {
+          "artifact": "lcms/src/cmsio0.c",
+          "locator": "291"
+        }
+      ]
+    }
+  ],
+  "conclusion": "In the supplied Little CMS snapshot the over-read at cmsio0.c:291 needs a size argument larger than the caller's buffer on every read-mode public path (cmsOpenProfileFromMem, cmsOpenProfileFromMemTHR, cmsOpenIOhandlerFromMem with \"r\"). The API manual requires MemPtr to hold at least dwSize bytes, so a contract-respecting caller does not reach this state; the evidence leans to a harness-side size argument. Write-mode callers (cmsio0.c:1749, 2205; cmsps2.c:1596, 1624) never enter case 'r'.",
+  "missing_requirements": [],
+  "limitations": [
+    "The build revision of the E2 binary is not recorded; lines 291 and 1450 match the snapshot, which supports but does not prove the same revision.",
+    "The stack names harness line 16 while the supplied harness.c has 15 lines (call at line 10); the supplied harness text may differ from the built one.",
+    "M4 shows which caller arguments the state needs; whether the harness value violated it at run time needs M3/M10 or an observation."
+  ],
+  "suggested_next_skills": [
+    "M3",
+    "M10"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

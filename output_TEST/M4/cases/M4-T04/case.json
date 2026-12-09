@@ -1,0 +1,13 @@
+{
+  "cid": "M4-T04",
+  "skill_id": "M4",
+  "artifacts": [
+    "api.h"
+  ],
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "public_headers": [
+    "api.h"
+  ],
+  "library_source": null
+}

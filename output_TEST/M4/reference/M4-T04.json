@@ -1,0 +1,43 @@
+{
+  "cid": "M4-T04",
+  "skill_id": "M4",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "api.h"
+  ],
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [],
+      "path_conditions": [],
+      "requires_contract_violation": "unknown",
+      "contract_sources": [],
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The header identifies the API. The case lacks an implementation.",
+  "missing_requirements": [
+    "library_source"
+  ],
+  "limitations": [
+    "Assessment is scoped to the supplied synthetic snapshot."
+  ],
+  "suggested_next_skills": [
+    "M14"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

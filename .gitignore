@@ -5,3 +5,8 @@ __pycache__/
 .env.*
 *.log
 output_TEST/m4_lab/run_*/
+# M4/M5 generated fixtures (rebuild: output_TEST/M4/prepare_e2_001.py, output_TEST/M5/fixtures/toy/make_cases.py)
+output_TEST/M4/cases/E2-001/lcms/
+output_TEST/M5/fixtures/toy/build/
+output_TEST/M5/cases/M5-T0*/toyview
+tools/colab_bridge/.colab_bridge.key

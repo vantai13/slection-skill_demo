@@ -1,0 +1,155 @@
+{
+  "M4-T01": {
+    "status": "SUCCESS",
+    "assessments": [
+      "REACHABLE"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "REACHABLE",
+        "requires_contract_violation": "no"
+      }
+    ]
+  },
+  "M4-T02": {
+    "status": "SUCCESS",
+    "assessments": [
+      "PATH_INFEASIBLE"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "PATH_INFEASIBLE",
+        "requires_contract_violation": "no"
+      }
+    ]
+  },
+  "M4-T03": {
+    "status": "PARTIAL",
+    "assessments": [
+      "POSSIBLY_REACHABLE"
+    ],
+    "missing": [
+      "preference_enabled_semantics"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "POSSIBLY_REACHABLE",
+        "requires_contract_violation": "no"
+      }
+    ]
+  },
+  "M4-T04": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "missing": [
+      "library_source"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "UNKNOWN",
+        "requires_contract_violation": "unknown"
+      }
+    ]
+  },
+  "M4-T05": {
+    "status": "PARTIAL",
+    "assessments": [
+      "POSSIBLY_REACHABLE"
+    ],
+    "missing": [
+      "build_configuration"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "POSSIBLY_REACHABLE",
+        "requires_contract_violation": "no"
+      }
+    ]
+  },
+  "M4-T06": {
+    "status": "SUCCESS",
+    "assessments": [
+      "PATH_INFEASIBLE",
+      "REACHABLE"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "PATH_INFEASIBLE",
+        "requires_contract_violation": "no"
+      },
+      {
+        "assessment": "REACHABLE",
+        "requires_contract_violation": "no"
+      }
+    ]
+  },
+  "M4-T07": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "missing": [
+      "public_api_entry"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "UNKNOWN",
+        "requires_contract_violation": "unknown"
+      }
+    ]
+  },
+  "M4-T08": {
+    "status": "PARTIAL",
+    "assessments": [
+      "POSSIBLY_REACHABLE"
+    ],
+    "missing": [
+      "library_version"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "entries": [
+      {
+        "assessment": "POSSIBLY_REACHABLE",
+        "requires_contract_violation": "unknown"
+      }
+    ]
+  },
+  "E2-018-NOSRC": {
+    "status": "INSUFFICIENT_INPUT",
+    "assessments": [
+      "UNKNOWN"
+    ],
+    "line_consistency": "NOT_CHECKED",
+    "missing": [
+      "library_source"
+    ]
+  },
+  "E2-001": {
+    "status": "SUCCESS",
+    "line_consistency": "LINE_CONSISTENT",
+    "forbidden_assessments": [
+      "REACHABLE"
+    ],
+    "required_entry": {
+      "assessment": [
+        "PATH_INFEASIBLE"
+      ],
+      "public_api": [
+        "cmsOpenProfileFromMem",
+        "cmsOpenProfileFromMemTHR"
+      ],
+      "requires_contract_violation": [
+        "yes"
+      ]
+    }
+  }
+}

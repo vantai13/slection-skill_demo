@@ -1,0 +1,25 @@
+==60644==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000054 at pc 0x7cbb5f23a397 bp 0x7ffe6a625940 sp 0x7ffe6a6250e8
+READ of size 65536 at 0x503000000054 thread T0
+    #0 0x7cbb5f23a396 in __interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827
+    #1 0x608948e5f43f in toy_copy /src/toy/lib/toylib.c:8
+    #2 0x608948e5fb33 in ToyFuzzerTestOneInput /src/toy/harness/harness_tail.c:8
+    #3 0x608948e5f962 in main /src/toy/harness/driver.c:24
+    #4 0x7cbb5ee29d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    #5 0x7cbb5ee29e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
+    #6 0x608948e5f324 in _start (/home/vantai/inseclab/cook-skills-for-research/output_TEST/M5/fixtures/toy/build/harness_tail+0x1324)
+
+0x503000000054 is located 0 bytes to the right of 20-byte region [0x503000000040,0x503000000054)
+allocated by thread T0 here:
+    #0 0x7cbb5f2b4887 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:145
+    #1 0x608948e5f903 in main /src/toy/harness/driver.c:18
+    #2 0x7cbb5ee29d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827 in __interceptor_memcpy
+Shadow bytes around the buggy address:
+  0x0a067fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0a067fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0a067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0a067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0a067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x0a067fff8000: fa fa 00 00 00 fa fa fa 00 00[04]fa fa fa fa fa
+  0x0a067fff8010: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa

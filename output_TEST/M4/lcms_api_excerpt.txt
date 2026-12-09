@@ -1,0 +1,49 @@
+LittleCMS2.20 API.pdf — PDF page 24
+cmsIOHANDLER* cmsOpenIOhandlerFromMem(cmsContext ContextID,
+                                              void *Buffer,
+                                              cmsUInt32Number size,
+                                              const char* AccessMode);
+
+
+Creates an IO handler object from a memory block. Limited to 4Gb.
+
+Parameters:
+       ContextID: Pointer to a user-defined context cargo.
+       Buffer: Points to a block of contiguous memory containing the data
+       size: Buffer's size measured in bytes.
+       AccessMode: “r” to read, “w” to write.
+
+Returns:
+       A pointer to an iohandler object on success, NULL on error.
+
+LittleCMS2.20 API.pdf — PDF page 27
+cmsHPROFILE cmsOpenProfileFromMem(const void * MemPtr,
+                                           cmsUInt32Number dwSize);
+
+
+Opens an ICC profile which is entirely contained in a memory block. Useful for accessing
+embedded profiles. MemPtr must point to a buffer of at least dwSize bytes. This buffer must
+hold a full profile image. Memory must be contiguous.
+
+Parameters:
+       MemPtr: Points to a block of contiguous memory containing the profile
+       dwSize: Profile's size measured in bytes.
+
+Returns:
+       A handle to an ICC profile object on success, NULL on error.
+
+LittleCMS2.20 API.pdf — PDF page 28
+cmsHPROFILE cmsOpenProfileFromMemTHR(cmsContext ContextID,
+                             const void * MemPtr, cmsUInt32Number dwSize);
+
+
+Same as anterior, but allowing a ContextID to be passed through.
+
+
+Parameters:
+       ContextID: Pointer to a user-defined context cargo.
+       MemPtr: Points to a block of contiguous memory containing the profile
+       dwSize: Profile's size measured in bytes.
+
+Returns:
+       A handle to an ICC profile object on success, NULL on error.

@@ -1,0 +1,42 @@
+{
+  "cid": "E2-001-NOINPUT",
+  "skill_id": "M5",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "report.json"
+  ],
+  "evidence": [
+    {
+      "consumer_program": null,
+      "command": null,
+      "input_artifact": null,
+      "input_adaptation": "unknown",
+      "library_version_match": "unknown",
+      "runs": [],
+      "comparison": "NOT_RUN",
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "report.json",
+          "locator": "6"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The lab supplied a sanitizer report without the input artifact.",
+  "missing_requirements": [
+    "crash_input"
+  ],
+  "limitations": [
+    "No matching consumer observation is available for this case."
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "cid": "E2-018-NOSRC",
+  "skill_id": "M4",
+  "artifacts": [
+    "report.json"
+  ],
+  "target_state": "Observed library frame exif_set_sshort",
+  "source_revision": null,
+  "library_source": null,
+  "lib_prefixes": [
+    "/src/libexif"
+  ]
+}

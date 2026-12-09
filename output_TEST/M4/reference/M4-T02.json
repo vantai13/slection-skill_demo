@@ -1,0 +1,65 @@
+{
+  "cid": "M4-T02",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "target_state": "record: mode < 0",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [
+        "open_view -> record @ demo.c:4"
+      ],
+      "path_conditions": [
+        {
+          "condition": "The path continues only for mode >= 0.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "3"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "The target branch requires mode < 0 for the same value.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "1"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "requires_contract_violation": "no",
+      "contract_sources": [],
+      "assessment": "PATH_INFEASIBLE",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "4"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The continuing branch and target branch require contradictory values.",
+  "missing_requirements": [],
+  "limitations": [
+    "Assessment is scoped to the supplied synthetic snapshot."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

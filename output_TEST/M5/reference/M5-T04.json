@@ -1,0 +1,42 @@
+{
+  "cid": "M5-T04",
+  "skill_id": "M5",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "report.txt"
+  ],
+  "evidence": [
+    {
+      "consumer_program": null,
+      "command": null,
+      "input_artifact": null,
+      "input_adaptation": "unknown",
+      "library_version_match": "unknown",
+      "runs": [],
+      "comparison": "NOT_RUN",
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "report.txt",
+          "locator": "1"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The input artifact is absent, so the consumer observation cannot be evaluated.",
+  "missing_requirements": [
+    "crash_input"
+  ],
+  "limitations": [
+    "No matching consumer observation is available for this case."
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

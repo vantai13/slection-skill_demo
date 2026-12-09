@@ -1,0 +1,46 @@
+{
+  "cid": "M4-T07",
+  "skill_id": "M4",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "target_state": "private_select: returns SELECTED; assess private_select as the proposed public entry",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": null,
+      "call_path": [],
+      "path_conditions": [],
+      "requires_contract_violation": "unknown",
+      "contract_sources": [],
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "1-2"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The proposed entry is file-local. The public header only declares get_version.",
+  "missing_requirements": [
+    "public_api_entry"
+  ],
+  "limitations": [
+    "Assessment is scoped to the supplied synthetic snapshot."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

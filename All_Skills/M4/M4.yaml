@@ -1,33 +1,33 @@
 id: M4
 name: Public API Reachability Analysis
-version: '0.1'
+version: '0.2'
 category: static_analysis
 goal:
-  question: Can a candidate public API path reach the named state under the conditions in scope?
+  question: Can a caller respecting the documented public API contract reach the state under review?
 conditions:
-  required_inputs: [cid, library_source, target_state_or_location, public_api_information]
-  contextual_inputs: [library_version]
-  optional_inputs: [stack_trace, harness_source, build_configuration, runtime_values]
-  incident_review_inputs: [supplied_candidate_path]
+  required_inputs: [cid, library_source, target_state_or_recorded_stack, public_api_information]
+  contextual_inputs: [source_revision]
+  optional_inputs: [api_documentation, m3_result, build_configuration, harness_source]
 procedure:
-  - Define the target location and state predicate.
-  - Verify the public entry and candidate path in the supplied source.
-  - Record branches, value changes, state requirements, and build conditions.
-  - Assess feasibility per path and report the scope of the conclusion.
+  - Normalize a recorded stack and check its lines against the supplied source.
+  - Review observed call edges or enumerate direct-call paths for an ordinary program state.
+  - Review path conditions and documented caller obligations.
+  - Assess each path and report the evidence and revision limitations.
 evidence:
-  types: [public_api_entry, target_state, candidate_call_path, path_condition, path_feasibility, source_reference, source_revision]
+  types: [public_api, call_path, path_conditions, requires_contract_violation, contract_sources, assessment, sources]
+  envelope_fields: [target_state, source_revision, line_consistency]
   assessment_values: [REACHABLE, POSSIBLY_REACHABLE, PATH_INFEASIBLE, UNKNOWN]
 cost:
   estimated: null
   metrics: [input_tokens, output_tokens, execution_seconds, tool_calls]
 relations:
   complementary:
-    - {skill: M14, condition: The target location is unclear.}
-    - {skill: M3, condition: The documented public API requirements need review.}
+    - {skill: M14, condition: The location or source is missing.}
+    - {skill: M3, condition: The documented caller obligations are unclear.}
     - {skill: M10, condition: A relevant value origin is unresolved.}
-    - {skill: M5, condition: Supplied observations from a separate application need review.}
+    - {skill: M5, condition: An existing observation from another program is available.}
   conditional_alternatives: []
 limitations:
-  - A call graph establishes structure and leaves path feasibility to be checked.
-  - An infeasible candidate path rules out that path under the stated assumptions.
-  - Reachability alone leaves root cause unresolved.
+  - Direct-call indexing uses a C heuristic without macro expansion or indirect call resolution.
+  - Line consistency supports source alignment and leaves the build revision unverified.
+  - A path assessment applies to the stated conditions and available evidence.

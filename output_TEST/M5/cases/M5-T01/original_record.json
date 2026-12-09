@@ -1,0 +1,57 @@
+{
+  "sanitizer_error": "heap-buffer-overflow",
+  "access": "READ",
+  "access_size": 65536,
+  "frames": [
+    {
+      "function": "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "toy_copy",
+      "file": "/src/toy/lib/toylib.c",
+      "line": 8,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "ToyFuzzerTestOneInput",
+      "file": "/src/toy/harness/harness_tail.c",
+      "line": 8,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "main",
+      "file": "/src/toy/harness/driver.c",
+      "line": 24,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    },
+    {
+      "function": "_start (/home/vantai/inseclab/cook-skills-for-research/output_TEST/M5/fixtures/toy/build/harness_tail+0x1324)",
+      "file": null,
+      "line": null,
+      "column": null,
+      "runtime": false
+    }
+  ],
+  "source": "harness_tail run on input.bin (gcc ASan, paths mapped to /src/toy)"
+}

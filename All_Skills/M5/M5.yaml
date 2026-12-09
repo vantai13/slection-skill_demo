@@ -1,0 +1,33 @@
+id: M5
+name: Consumer Program Comparison
+version: '0.1'
+tools: [scripts/observe.py, scripts/parse_report.py, scripts/compare.py]
+category: dynamic_verification
+goal:
+  question: Did a separate consumer show the same sanitizer phenomenon on the supplied input?
+conditions:
+  required_inputs: [cid, crash_input, original_report_or_record, consumer_program, consumer_command]
+  contextual_inputs: [consumer_library_version, original_library_version]
+  optional_inputs: [harness_source, consumer_source, input_adaptation, adapted_input_for_consumer, repeat, existing_consumer_observation]
+procedure:
+  - Check crash input, harness record, consumer program and versions; stop with INSUFFICIENT_INPUT if one is missing.
+  - Compare how the harness and the consumer use the input bytes (input_adaptation).
+  - Run the supplied consumer command on the supplied input with observe.py (timeout, temp dir, repeat).
+  - Compare sanitizer type and innermost library frame with compare.py; report per-run outcomes and limits.
+evidence:
+  types: [consumer_program, command, input_artifact, input_adaptation, library_version_match, runs, comparison, assessment, sources]
+  assessment_values: [OBSERVED_SAME, OBSERVED_DIFFERENT, NOT_OBSERVED, UNKNOWN]
+cost:
+  estimated: null
+  metrics: [input_tokens, output_tokens, execution_seconds, tool_calls]
+relations:
+  complementary:
+    - {skill: M4, condition: Input or consumer program evidence is unavailable.}
+    - {skill: M3, condition: The phenomenon was not observed and the caller obligations need review.}
+    - {skill: M10, condition: The phenomenon was not observed and a caller value needs tracing.}
+    - {skill: M1, condition: Existing observations differ across runs.}
+  conditional_alternatives: []
+limitations:
+  - Report similarity is evidence of the phenomenon outside the harness.
+  - A negative observation leaves path and option coverage unresolved.
+  - Version and input differences limit comparison.

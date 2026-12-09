@@ -1,0 +1,67 @@
+{
+  "cid": "M4-T08",
+  "skill_id": "M4",
+  "execution_status": "PARTIAL",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "target_state": "record: mode == 1 in the requested build (revision unavailable)",
+  "source_revision": null,
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [
+        "open_view -> record @ demo.c:2"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode == 1 selects the requested state in record.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "1"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "The relation of this snapshot to the requested build is unresolved.",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "2"
+          },
+          "status": "unresolved",
+          "controlled_by": "build_config"
+        }
+      ],
+      "requires_contract_violation": "unknown",
+      "contract_sources": [],
+      "assessment": "POSSIBLY_REACHABLE",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "2"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The snapshot supports the path for mode 1. The requested build revision is unknown.",
+  "missing_requirements": [
+    "library_version"
+  ],
+  "limitations": [
+    "Assessment is scoped to the supplied synthetic snapshot."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

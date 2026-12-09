@@ -1,0 +1,7 @@
+{
+  "cid": "E2-001",
+  "library": "lcms",
+  "crash_type": "heap-buffer-overflow",
+  "sanitizer": "AddressSanitizer",
+  "stack_frames": "__asan_memmove <runtime> | cmsOpenIOhandlerFromMem /src/lcms/src/cmsio0.c:291:9 | cmsOpenProfileFromMemTHR /src/lcms/src/cmsio0.c:1450:26 | LLVMFuzzerTestOneInput /src/cms_gdb_fuzzer.c:16:27 | fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) <runtime> | fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) <runtime> | fuzzer::FuzzerDriver(int*, char***, int <runtime> | main <runtime> | __libc_start_main  | _start "
+}

@@ -1,0 +1,7 @@
+{
+  "cid": "E2-018",
+  "library": "libexif",
+  "crash_type": "heap-buffer-overflow",
+  "sanitizer": "AddressSanitizer",
+  "stack_frames": "exif_set_sshort /src/libexif/libexif/exif-utils.c | exif_set_short /src/libexif/libexif/exif-utils.c:128:2 | exif_array_set_byte_order /src/libexif/libexif/exif-utils.c:46:4 | LLVMFuzzerTestOneInput /src/exif_from_data_fuzzer.cc:20:5 | fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) <runtime> | fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) <runtime> | fuzzer::FuzzerDriver(int*, char***, int <runtime> | main <runtime> | __libc_start_main  | _start "
+}

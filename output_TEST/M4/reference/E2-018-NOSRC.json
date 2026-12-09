@@ -1,0 +1,44 @@
+{
+  "cid": "E2-018-NOSRC",
+  "skill_id": "M4",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "report.json"
+  ],
+  "target_state": "Observed library frame exif_set_sshort",
+  "source_revision": null,
+  "line_consistency": "NOT_CHECKED",
+  "evidence": [
+    {
+      "public_api": null,
+      "call_path": [],
+      "path_conditions": [],
+      "requires_contract_violation": "unknown",
+      "contract_sources": [],
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "report.json",
+          "locator": "6"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The report identifies an observed frame. Source is required to review its path.",
+  "missing_requirements": [
+    "library_source"
+  ],
+  "limitations": [
+    "The report supplies a stack only."
+  ],
+  "suggested_next_skills": [
+    "M14",
+    "M3"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}
