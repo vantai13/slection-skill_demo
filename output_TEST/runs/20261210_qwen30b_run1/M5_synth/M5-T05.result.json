@@ -1,0 +1,21 @@
+{
+  "cid": "M5-T05",
+  "skill_id": "M5",
+  "execution_status": "FAILURE",
+  "inputs_used": {
+    "crash_input": "input.txt",
+    "original_report": "report.txt"
+  },
+  "evidence": [],
+  "conclusion": "The consumer program and command are missing. Without them, the M5 skill cannot run to compare the harness crash with a consumer program's behavior. This is a prerequisite for dynamic analysis.",
+  "missing_requirements": {
+    "consumer_program": true
+  },
+  "limitations": [
+    "No consumer program provided; dynamic comparison cannot be performed."
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "cost": null
+}

@@ -1,0 +1,36 @@
+{
+  "cid": "M5-T04",
+  "skill_id": "M5",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [],
+  "missing_requirements": [
+    "crash_input",
+    "consumer_program"
+  ],
+  "limitations": [
+    "Missing crash input and consumer program, cannot run comparison"
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "evidence": [
+    {
+      "comparison": "NOT_RUN",
+      "assessment": "UNKNOWN",
+      "runs": [],
+      "consumer_program": null,
+      "command": null,
+      "input_artifact": null,
+      "input_adaptation": "none",
+      "library_version_match": "unknown",
+      "sources": []
+    }
+  ],
+  "conclusion": "The consumer program comparison could not be executed because the crash input and consumer program are missing. This prevents analysis of whether the crash is specific to the harness or occurs in a separate consumer program. The next step is to use M4 for a static review of public paths.",
+  "cost": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "execution_seconds": 0,
+    "tool_calls": 0
+  }
+}

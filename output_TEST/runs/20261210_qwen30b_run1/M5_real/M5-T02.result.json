@@ -1,0 +1,85 @@
+{
+  "cid": "M5-T02",
+  "skill_id": "M5",
+  "execution_status": "SUCCESS",
+  "inputs_used": {
+    "crash_input": "input.bin",
+    "consumer_program": "toyview",
+    "consumer_command": "./toyview {input}",
+    "repeat": 3
+  },
+  "evidence": [
+    {
+      "consumer_program": "toyview",
+      "command": "./toyview {input}",
+      "input_artifact": "input.bin",
+      "input_adaptation": "none",
+      "library_version_match": "yes",
+      "runs": [
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        },
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        },
+        {
+          "exit_code": 1,
+          "signal": null,
+          "sanitizer_error": "heap-buffer-overflow",
+          "top_frames": [
+            "__interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827",
+            "toy_load",
+            "main",
+            "(/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)",
+            "__libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)"
+          ]
+        }
+      ],
+      "comparison": "SAME",
+      "assessment": "OBSERVED_SAME",
+      "sources": [
+        {
+          "artifact": "original_report.txt",
+          "locator": "1-25"
+        },
+        {
+          "artifact": "original_record.json",
+          "locator": "1-57"
+        },
+        {
+          "artifact": "toyview.c",
+          "locator": "1-33"
+        }
+      ]
+    }
+  ],
+  "conclusion": "The same heap-buffer-overflow error occurs in the consumer program 'toyview' when processing the same input, indicating that the issue is not specific to the fuzz harness but is a genuine bug in the library code. The error originates in 'toy_load' at line 20 of 'toylib.c', suggesting a buffer overflow in the library's handling of input data.",
+  "missing_requirements": null,
+  "limitations": [
+    "The comparison assumes that the consumer program uses the library in the same way as the harness, which may not be true if the consumer program has different input parsing logic.",
+    "The analysis is limited to the provided input and does not explore other inputs that might trigger different behaviors."
+  ],
+  "suggested_next_skills": [
+    "M1",
+    "M3"
+  ],
+  "cost": null
+}

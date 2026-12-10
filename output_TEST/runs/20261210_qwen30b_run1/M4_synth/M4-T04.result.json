@@ -1,0 +1,41 @@
+{
+  "cid": "M4-T04",
+  "skill_id": "M4",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": {
+    "public_headers": [
+      "api.h"
+    ],
+    "library_source": null
+  },
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": {
+    "public_api": "open_view",
+    "call_path": [],
+    "path_conditions": [],
+    "requires_contract_violation": "unknown",
+    "contract_sources": [],
+    "assessment": "UNKNOWN",
+    "sources": []
+  },
+  "conclusion": "No public paths to target function could be determined due to missing library source.",
+  "missing_requirements": [
+    "library_source"
+  ],
+  "limitations": [
+    "Heuristic direct calls only. Macros, function pointers, and preprocessor configuration may change the compiled graph. Path presence does not establish feasibility."
+  ],
+  "suggested_next_skills": [
+    "M14",
+    "M3",
+    "M10",
+    "M5"
+  ],
+  "cost": {
+    "analysis_time_seconds": null,
+    "memory_usage_mb": null,
+    "cpu_usage_percent": null
+  }
+}

@@ -1,0 +1,21 @@
+start 10:33:58
+M5_real exit=1 10:54:45
+M4_e2 exit=1 11:10:06
+M5_synth exit=0 11:11:34
+M4_synth exit=1 11:48:10
+E2-001 ERROR  Command '['dsh', '--profile', 'headless', '--patch', '/tmp/dsh-case-gwe5blxv/scoped.patch.yml', '--json', '--permission-
+E2-018-NOSRC ERROR  DSH exited 1
+M4-T01 PASS  
+M4-T02 FAIL  Incorrect line_consistency: LINE_CONSISTENT
+M4-T03 FAIL  Incorrect execution_status: SUCCESS
+M4-T04 FAIL  Incorrect execution_status: PARTIAL
+M4-T05 FAIL  Incorrect execution_status: SUCCESS
+M4-T06 ERROR  Command '['dsh', '--profile', 'headless', '--patch', '/tmp/dsh-case-2mgxd5er/scoped.patch.yml', '--json', '--permission-
+M4-T07 ERROR  Command '['dsh', '--profile', 'headless', '--patch', '/tmp/dsh-case-d469xt1l/scoped.patch.yml', '--json', '--permission-
+M4-T08 FAIL  Incorrect execution_status: SUCCESS
+E2-001-NOINPUT PASS  
+M5-T01 FAIL workspace result.json; final message was not JSON Incorrect per-entry assessments: {'OBSERVED_DIFFERENT': 1}
+M5-T02 PASS  
+M5-T03 FAIL workspace result.json; final message was not JSON 'utf-8' codec can't decode byte 0xff in position 15: invalid start byte
+M5-T04 PASS  
+M5-T05 PASS  

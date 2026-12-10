@@ -1,0 +1,68 @@
+{
+  "cid": "M4-T06",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "inputs_used": {
+    "case_manifest": "case.json",
+    "public_headers": [
+      "api.h"
+    ],
+    "library_source": "demo.c"
+  },
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": {
+    "public_api": "record",
+    "call_path": [
+      {
+        "caller": "open_default",
+        "callee": "record",
+        "file": "demo.c",
+        "line": 2
+      },
+      {
+        "caller": "open_selected",
+        "callee": "record",
+        "file": "demo.c",
+        "line": 3
+      }
+    ],
+    "path_conditions": [
+      {
+        "condition": "mode == 1",
+        "source": "target_state",
+        "status": "established",
+        "controlled_by": "caller_argument"
+      }
+    ],
+    "requires_contract_violation": "no",
+    "contract_sources": [
+      "api.h"
+    ],
+    "assessment": "REACHABLE",
+    "sources": [
+      "api.h",
+      "demo.c"
+    ]
+  },
+  "conclusion": {
+    "requires_contract_violation": "no",
+    "assessment": "REACHABLE"
+  },
+  "missing_requirements": [],
+  "limitations": [],
+  "suggested_next_skills": [
+    "M14",
+    "M3",
+    "M10",
+    "M5"
+  ],
+  "cost": {
+    "setup": null,
+    "execution": null,
+    "memory": null,
+    "io": null,
+    "network": null
+  }
+}

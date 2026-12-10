@@ -37,7 +37,8 @@ The helper scripts are in this skill's folder, `scripts/` next to this file
 2. If only `original_report` text is given, run
    `python3 <scripts>/parse_report.py --report <file> > original_record.json`.
 3. Run the consumer program:
-   `python3 <scripts>/observe.py --cmd "<consumer_command>" --input <crash_input> --repeat <repeat or 1> > observed.json`
+   `python3 <scripts>/observe.py --cmd "<consumer_command>" --input <crash_input> --repeat <repeat or 1> --out observed.json`
+   Never write or edit `observed.json` yourself; it must come from observe.py.
 4. Compare: `python3 <scripts>/compare.py --original <original_record> --observed observed.json --lib-prefix <each prefix>`.
 5. Fill one evidence entry: `consumer_program`, `command`, `input_artifact`,
    `input_adaptation`, `library_version_match` (yes, no or unknown from the
@@ -48,12 +49,18 @@ The helper scripts are in this skill's folder, `scripts/` next to this file
 6. `conclusion`: say what the observation supports and its limits. For
    NOT_OBSERVED, name possible reasons (the program may not reach the code,
    uses other options, or the input differs). A version mismatch limits both.
-7. Return one JSON object (schema `result.v0.2.schema.json`): `cid`,
-   `skill_id` "M5", `execution_status` (SUCCESS when the comparison ran),
-   `inputs_used`, `evidence`, `conclusion`, `missing_requirements`,
-   `limitations` (at least one), `suggested_next_skills`, `cost` (null when
-   unmeasured). Cite only text artifacts in `sources`, with one-based line
-   ranges such as `{"artifact": "original_report.txt", "locator": "1-4"}`.
+7. Write the result with the helper, not by hand:
+   `python3 <scripts>/result_tool.py init` writes `result.json` with the right
+   types (arrays stay arrays, `cost` stays null). Replace every `TODO` value with
+   one of the listed values; `inputs_used`, `missing_requirements`,
+   `limitations` (at least one) and `suggested_next_skills` are arrays of
+   strings, `evidence` is an array with one object. Then run
+   `python3 <scripts>/result_tool.py check` and fix what it lists until it
+   prints OK. `execution_status` is SUCCESS when the comparison ran and
+   INSUFFICIENT_INPUT when a required input is missing. Cite only text
+   artifacts in `sources`, with one-based line ranges such as
+   `{"artifact": "original_report.txt", "locator": "1-4"}`.
+8. Your final message is the content of `result.json`, nothing else.
 
 Run only the supplied program on the supplied input. Do not generate, mutate or
 search for other inputs, and do not run a fuzzer.

@@ -1,0 +1,62 @@
+{
+  "cid": "M4-T05",
+  "skill_id": "M4",
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "execution_status": "SUCCESS",
+  "conclusion": "The target state is reachable via a valid public API call without contract violation.",
+  "cost": {
+    "input_tokens": 100,
+    "output_tokens": 500,
+    "execution_seconds": 1.5,
+    "tool_calls": 5
+  },
+  "line_consistency": "INCONSISTENT",
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [
+        "open_view -> record @ demo.c:1"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode == 1",
+          "source": {
+            "artifact": "api.h",
+            "locator": "1-2"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "assessment": "REACHABLE",
+      "requires_contract_violation": "no",
+      "contract_sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ],
+      "sources": [
+        {
+          "artifact": "demo.c",
+          "locator": "1-8"
+        }
+      ]
+    }
+  ],
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "missing_requirements": [
+    "API documentation for mode 0 behavior"
+  ],
+  "limitations": [
+    "Line consistency supports but does not prove that the snapshot equals the build revision."
+  ],
+  "suggested_next_skills": [
+    "M3",
+    "M10"
+  ]
+}

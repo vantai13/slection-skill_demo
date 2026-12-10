@@ -86,6 +86,7 @@ def main():
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--repeat", type=int, default=1, choices=range(1, 6))
     parser.add_argument("--asan-options", default=DEFAULT_ASAN)
+    parser.add_argument("--out", type=Path, help="Also save the JSON here (Claude, 10/12)")
     args = parser.parse_args()
     try:
         result = observe(args.cmd, args.input, args.timeout, args.repeat, args.asan_options)
@@ -93,6 +94,8 @@ def main():
         print(json.dumps({"error": str(error)}))
         return 1
     print(json.dumps(result))
+    if args.out:
+        args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

@@ -1,0 +1,21 @@
+start 10:08:43
+M5_real exit=1 10:12:39
+M4_e2 exit=1 10:17:05
+M5_synth exit=1 10:17:34
+M4_synth exit=1 10:31:28
+E2-001 ERROR  Expecting value: line 1 column 1 (char 0)
+E2-018-NOSRC ERROR  DSH exited 1
+M4-T01 ERROR  Command '['dsh', '--profile', 'headless', '--patch', '/tmp/dsh-case-2rk8_bbi/scoped.patch.yml', '--json', '--permission-
+M4-T02 FAIL  {'public_headers': ['api.h'], 'library_source': 'demo.c'} is not of type 'array'
+M4-T03 ERROR  Extra data: line 2 column 1 (char 1613)
+M4-T04 FAIL  {'public_headers': ['api.h'], 'library_source': None} is not of type 'array'
+M4-T05 ERROR  Extra data: line 1 column 810 (char 809)
+M4-T06 FAIL  {'case_manifest': 'case.json', 'public_headers': ['api.h'], 'library_source': 'demo.c'} is not of type 'array'
+M4-T07 FAIL  {'case_manifest': 'case.json', 'library_source': 'demo.c', 'public_headers': ['api.h']} is not of type 'array'
+M4-T08 FAIL  Incorrect execution_status: SUCCESS
+E2-001-NOINPUT FAIL  'FAILURE' is not one of ['SUCCESS', 'PARTIAL', 'INSUFFICIENT_INPUT', 'ERROR']
+M5-T01 FAIL  None is not of type 'array'
+M5-T02 FAIL  {'crash_input': 'input.bin', 'consumer_program': 'toyview', 'consumer_command': './toyview {input}', 'repeat': 3} is not
+M5-T03 FAIL  None is not of type 'array'
+M5-T04 FAIL workspace result.json; final message was not JSON None is not of type 'object'
+M5-T05 FAIL workspace result.json; final message was not JSON 'FAILURE' is not one of ['SUCCESS', 'PARTIAL', 'INSUFFICIENT_INPUT', 'ERROR']

@@ -1,0 +1,36 @@
+{
+  "cid": "E2-001-NOINPUT",
+  "skill_id": "M5",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "report.json"
+  ],
+  "evidence": [
+    {
+      "consumer_program": null,
+      "command": null,
+      "input_artifact": null,
+      "input_adaptation": "none",
+      "library_version_match": "unknown",
+      "runs": [],
+      "comparison": "NOT_RUN",
+      "assessment": "UNKNOWN",
+      "sources": []
+    }
+  ],
+  "conclusion": "The consumer program comparison could not be executed due to missing crash input and consumer program. No evidence can be gathered to determine if the crash is specific to the harness or reproducible in an external program using the library.",
+  "missing_requirements": [
+    "crash_input",
+    "consumer_program"
+  ],
+  "limitations": [
+    "Missing crash input and consumer program; cannot run the consumer program comparison."
+  ],
+  "suggested_next_skills": [],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "cid": "M4-T07",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "inputs_used": {
+    "case_manifest": "case.json",
+    "library_source": "demo.c",
+    "public_headers": [
+      "api.h"
+    ]
+  },
+  "target_state": "private_select: returns SELECTED; assess private_select as the proposed public entry",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "evidence": {
+    "public_api": "public_select",
+    "call_path": [],
+    "path_conditions": [],
+    "requires_contract_violation": "unknown",
+    "contract_sources": [],
+    "assessment": "UNKNOWN",
+    "sources": []
+  },
+  "conclusion": {
+    "requires_contract_violation": "unknown",
+    "assessment": "UNKNOWN"
+  },
+  "missing_requirements": [],
+  "limitations": [
+    "Heuristic direct calls only. Macros, function pointers, and preprocessor configuration may change the compiled graph. Path presence does not establish feasibility."
+  ],
+  "suggested_next_skills": [
+    "M14",
+    "M3",
+    "M10",
+    "M5"
+  ],
+  "cost": {
+    "total": null,
+    "compute": null,
+    "memory": null,
+    "network": null
+  }
+}

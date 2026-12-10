@@ -1,0 +1,19 @@
+{
+  "cid": "M5-T04",
+  "skill_id": "M5",
+  "execution_status": "SUCCESS",
+  "inputs_used": [],
+  "evidence": [],
+  "conclusion": "The required crash input and consumer program are missing. No dynamic comparison can be performed. Consider running M4 for a static review of public paths.",
+  "missing_requirements": [
+    "crash_input",
+    "consumer_program"
+  ],
+  "limitations": [
+    "No crash input provided; cannot run consumer program."
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "cost": null
+}

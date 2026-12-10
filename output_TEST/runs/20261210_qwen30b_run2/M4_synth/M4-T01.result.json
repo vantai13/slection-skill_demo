@@ -1,0 +1,62 @@
+{
+  "cid": "M4-T01",
+  "skill_id": "M4",
+  "target_state": "record: mode == 1",
+  "source_revision": "1.2",
+  "execution_status": "SUCCESS",
+  "conclusion": "The target state 'record: mode == 1' is reachable via a contract-respecting call path.",
+  "cost": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "execution_seconds": 0.0,
+    "tool_calls": 0
+  },
+  "line_consistency": "NOT_CHECKED",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "limitations": [
+    "No recorded stack provided in report.json; skipping stack frame analysis."
+  ],
+  "missing_requirements": [
+    "No recorded stack provided in report.json; skipping stack frame analysis."
+  ],
+  "evidence": [
+    {
+      "call_path": [
+        "open_view -> record @ demo.c:1"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode == 1",
+          "source": {
+            "artifact": "api.h",
+            "locator": "1-2"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "assessment": "REACHABLE",
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ],
+      "contract_sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ],
+      "public_api": "open_view",
+      "requires_contract_violation": "no"
+    }
+  ],
+  "suggested_next_skills": [
+    "M14",
+    "M3"
+  ]
+}

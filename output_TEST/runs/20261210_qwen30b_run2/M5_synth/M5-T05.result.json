@@ -1,0 +1,43 @@
+{
+  "cid": "M5-T05",
+  "skill_id": "M5",
+  "execution_status": "INSUFFICIENT_INPUT",
+  "inputs_used": [
+    "report.txt",
+    "input.txt"
+  ],
+  "evidence": [
+    {
+      "consumer_program": null,
+      "command": null,
+      "input_artifact": "input.txt",
+      "input_adaptation": "none",
+      "library_version_match": "unknown",
+      "runs": [],
+      "comparison": "NOT_RUN",
+      "assessment": "UNKNOWN",
+      "sources": [
+        {
+          "artifact": "report.txt",
+          "locator": "1-3"
+        }
+      ]
+    }
+  ],
+  "conclusion": "No consumer program or command provided in case.json. Cannot run the consumer program to observe the crash. Suggest using M4 for a static review of public paths.",
+  "missing_requirements": [
+    "consumer_program"
+  ],
+  "limitations": [
+    "No consumer program or command provided; unable to observe the crash in a separate program."
+  ],
+  "suggested_next_skills": [
+    "M4"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  }
+}

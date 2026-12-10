@@ -1,0 +1,65 @@
+{
+  "cid": "M4-T08",
+  "skill_id": "M4",
+  "target_state": "record: mode == 1 in the requested build (revision unavailable)",
+  "source_revision": null,
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "missing_requirements": [
+    "line_consistency"
+  ],
+  "limitations": [
+    "No recorded stack provided; cannot run stack_frames.py. Using target function from target_state: 'record'.",
+    "Line consistency check skipped due to missing stack trace."
+  ],
+  "evidence": [
+    {
+      "call_path": [
+        "open_view -> record @ demo.c:1"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode == 1",
+          "source": {
+            "artifact": "api.h",
+            "locator": "2"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "assessment": "REACHABLE",
+      "public_api": "open_view",
+      "requires_contract_violation": "no",
+      "contract_sources": [
+        {
+          "artifact": "api.h",
+          "locator": "2"
+        }
+      ],
+      "sources": [
+        {
+          "artifact": "demo.c",
+          "locator": "1-2"
+        }
+      ]
+    }
+  ],
+  "suggested_next_skills": [
+    "M14",
+    "M3",
+    "M10",
+    "M5"
+  ],
+  "execution_status": "SUCCESS",
+  "conclusion": "A public path to the target state exists without requiring a contract violation.",
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  },
+  "line_consistency": "NOT_CHECKED"
+}

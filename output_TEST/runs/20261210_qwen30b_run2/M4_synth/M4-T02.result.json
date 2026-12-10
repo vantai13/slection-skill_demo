@@ -1,0 +1,61 @@
+{
+  "cid": "M4-T02",
+  "skill_id": "M4",
+  "target_state": "record: mode < 0",
+  "source_revision": "1.2",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [
+        "open_view -> record @ demo.c:4"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode < 0",
+          "source": {
+            "artifact": "demo.c",
+            "locator": "3-4"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        }
+      ],
+      "assessment": "PATH_INFEASIBLE",
+      "requires_contract_violation": "yes",
+      "contract_sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ],
+      "sources": [
+        {
+          "artifact": "demo.c",
+          "locator": "1-5"
+        }
+      ]
+    }
+  ],
+  "execution_status": "SUCCESS",
+  "conclusion": "The target state 'record: mode < 0' is not reachable via the public API 'open_view' under the documented contract because the function checks for mode < 0 and returns CONFIG_ERROR before calling 'record'.",
+  "missing_requirements": [],
+  "limitations": [
+    "Line consistency supports but does not prove that the snapshot equals the build revision."
+  ],
+  "suggested_next_skills": [
+    "M3",
+    "M10",
+    "M14"
+  ],
+  "cost": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "execution_seconds": null,
+    "tool_calls": null
+  },
+  "line_consistency": "LINE_CONSISTENT"
+}

@@ -1,0 +1,74 @@
+{
+  "cid": "M4-T03",
+  "skill_id": "M4",
+  "execution_status": "SUCCESS",
+  "conclusion": "The target state 'record' is reachable through the public API 'open_view' with the provided conditions.",
+  "suggested_next_skills": [
+    "M3",
+    "M10",
+    "M14"
+  ],
+  "cost": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "execution_seconds": 0.0,
+    "tool_calls": 0
+  },
+  "target_state": "record",
+  "source_revision": "1.2",
+  "line_consistency": "NOT_CHECKED",
+  "inputs_used": [
+    "api.h",
+    "demo.c"
+  ],
+  "missing_requirements": [],
+  "limitations": [
+    "Heuristic direct calls only. Macros, function pointers, and preprocessor configuration may change the compiled graph. Path presence does not establish feasibility."
+  ],
+  "evidence": [
+    {
+      "public_api": "open_view",
+      "call_path": [
+        "open_view -> record @ demo.c:6"
+      ],
+      "path_conditions": [
+        {
+          "condition": "mode == 1",
+          "source": {
+            "artifact": "api.h",
+            "locator": "1-2"
+          },
+          "status": "established",
+          "controlled_by": "caller_argument"
+        },
+        {
+          "condition": "preference_enabled() == true",
+          "source": {
+            "artifact": "build_config",
+            "locator": "1-1"
+          },
+          "status": "established",
+          "controlled_by": "build_config"
+        }
+      ],
+      "assessment": "REACHABLE",
+      "requires_contract_violation": "no",
+      "contract_sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        }
+      ],
+      "sources": [
+        {
+          "artifact": "api.h",
+          "locator": "1-2"
+        },
+        {
+          "artifact": "demo.c",
+          "locator": "1-7"
+        }
+      ]
+    }
+  ]
+}
